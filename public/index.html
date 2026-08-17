@@ -1,888 +1,386 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shazeb Wani - Portfolio</title>
-    
-    <!-- Meta Description -->
-    <meta name="description" content="Shazeb Wani - Software Engineer & AI Enthusiast. Computer Science student at Georgia Tech specializing in Intelligence and Information Internetworks. CTO of Univo and Atlob startups.">
-    
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Shazeb Wani - Portfolio">
-    <meta property="og:description" content="Software Engineer & AI Enthusiast. Computer Science student at Georgia Tech specializing in Intelligence and Information Internetworks.">
-    <meta property="og:image" content="assets/profile2.jpg">
-    <meta property="og:url" content="https://shazebwani.com">
-    <meta property="og:type" content="website">
-    
-    <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Shazeb Wani - Portfolio">
-    <meta name="twitter:description" content="Software Engineer & AI Enthusiast. Computer Science student at Georgia Tech specializing in Intelligence and Information Internetworks.">
-    <meta name="twitter:image" content="assets/profile2.jpg">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3e%3cdefs%3e%3clinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3e%3cstop offset='0%25' style='stop-color:%234f46e5;stop-opacity:1' /%3e%3cstop offset='100%25' style='stop-color:%237c3aed;stop-opacity:1' /%3e%3c/linearGradient%3e%3c/defs%3e%3crect width='32' height='32' rx='6' fill='url(%23grad)'/%3e%3ctext x='16' y='22' font-family='Inter,system-ui,sans-serif' font-size='14' font-weight='600' text-anchor='middle' fill='white'%3eSW%3c/text%3e%3c/svg%3e">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3e%3cdefs%3e%3clinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3e%3cstop offset='0%25' style='stop-color:%234f46e5;stop-opacity:1' /%3e%3cstop offset='100%25' style='stop-color:%237c3aed;stop-opacity:1' /%3e%3c/linearGradient%3e%3c/defs%3e%3crect width='180' height='180' rx='40' fill='url(%23grad)'/%3e%3ctext x='90' y='115' font-family='Inter,system-ui,sans-serif' font-size='72' font-weight='600' text-anchor='middle' fill='white'%3eSW%3c/text%3e%3c/svg%3e">
-    
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shazeb Wani — Software Engineer & AI Researcher</title>
+  <meta name="description" content="Shazeb Wani — Software Engineer & AI Researcher. Founder of Univo, SDE Intern at Fannie Mae, GECCO 2026 paper contributor, studying CS at Georgia Tech." />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <a href="#home">Shazeb Wani</a>
-            </div>
-            <ul class="nav-menu">
-                <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
-                <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
-                <li class="nav-item"><a href="#experience" class="nav-link">Experience</a></li>
-                <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
-                <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
-                <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-        </div>
-    </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <h1 class="hero-title">Hi, I'm <span class="gradient-text">Shazeb Wani</span></h1>
-                <p class="hero-subtitle">Software Engineer & AI Enthusiast</p>
-                <p class="hero-description">
-                    I strive to be an ethical computer scientist simultaneously building and researching like no other. I'm a sophomore at Georgia Tech studying Computer Science with a focus in Intelligence and Information Internetworks.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">View My Work</a>
-                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-                </div>
-                <div class="social-links">
-                    <a href="https://github.com/ShazebWani" target="_blank" aria-label="GitHub">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://linkedin.com/in/shazebwani" target="_blank" aria-label="LinkedIn">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="https://x.com/shazeb_w" target="_blank" aria-label="Twitter">
-                        <i class="fab fa-twitter"></i>
-                    </a>
-                    <a href="https://instagram.com/shazeb.w_" target="_blank" aria-label="Instagram">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="mailto:shazeb.wani@gmail.com" aria-label="Email">
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="profile-bubbles-container">
-                    <div class="profile-bubble profile-bubble-left">
-                        <img src="assets/profile1.jpg" alt="Profile 2" class="profile-pic">
-                    </div>
-                    <div class="profile-image profile-bubble-main">
-                        <img src="assets/profile2.jpg" alt="Shazeb Wani" class="profile-pic">
-                    </div>
-                    <div class="profile-bubble profile-bubble-right">
-                        <img src="assets/profile3.jpg" alt="Profile 3" class="profile-pic">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>
-                        I'm a sophomore Computer Science student at Georgia Tech, specializing in Intelligence and Information Internetworks. My interests lie at the intersection of software engineering and artificial intelligence — particularly in building scalable systems and researching ethical AI applications.
-                    </p>
-                    <p>
-                        As the founder and CTO of Univo and a former SWE intern at Hachi, I've built and shipped full-stack applications using modern frameworks like React, Node.js, Firebase, and Redis. I’ve also contributed to open-source community tools and am currently engaged in AI research on model jailbreak evaluation and automated algorithm design.
-                    </p>
-                    <p>
-                        Outside of code, I explore new AI papers, play soccer, practice percussion, and design platforms to empower the communities I care about.
-                    </p>
-                    <div class="resume-download">
-                        <a href="Shazeb_Wani_Resume.pdf" class="btn btn-outline" download>
-                            <i class="fas fa-download"></i>
-                            Download Resume
-                        </a>
-                    </div>
-                </div>
-                <div class="about-stats">
-                    <div class="stat">
-                        <h3>2+</h3>
-                        <p>Years Experience</p>
-                    </div>
-                    <div class="stat">
-                        <h3>5+</h3>
-                        <p>Projects Completed</p>
-                    </div>
-                    <div class="stat">
-                        <h3>10+</h3>
-                        <p>Technologies Mastered</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-
-    <!-- Experience Section -->
-<section id="experience" class="experience">
-    <div class="container">
-        <h2 class="section-title">Experience</h2>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <span class="timeline-date">May 2025 – Present</span>
-                    <h3>CTO</h3>
-                    <h4>Univo (Startup)</h4>
-                    <ul>
-                        <li>Developing campus marketplace app with React Native and Node.js, featuring listings, carts, search, and secure authentication</li>
-                        <li>Integrating Stripe Checkout with Express.js webhooks to handle payments, handoff, refunds, and transaction verification</li>
-                        <li>Leveraging Firebase Realtime Database and TypeScript APIs for synchronized state, persistence, and scalable data handling</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <span class="timeline-date">Jul 2025 – Present</span>
-                    <h3>CTO</h3>
-                    <h4>Atlob (Startup)</h4>
-                    <ul>
-                        <li>Creating a QR-based ordering platform for restaurants and hotels with seamless transactions directly from customer devices</li>
-                        <li>Implemented PCI-compliant payment processing, JWT authentication, and automated CI/CD pipelines to enhance reliability</li>
-                        <li>Integrated AWS S3 for scalable media storage and Twilio APIs for messaging, supporting high availability across deployments</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <span class="timeline-date">Jan 2025 – Jul 2025</span>
-                    <h3>Software Engineer Intern</h3>
-                    <h4>Hachi LLC</h4>
-                    <ul>
-                        <li>Built post-meeting analytics dashboard for Zoom App with sub-second refresh latency scaling across 100+ active users</li>
-                        <li>Integrated Zoom SDK and OAuth authentication into workflow, securely managing sensitive data for 200+ active accounts</li>
-                        <li>Optimized backend services with REST APIs and Redis caching layers, significantly reducing repeated request overhead</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <span class="timeline-date">Oct 2024 – Feb 2025</span>
-                    <h3>Technical Lead</h3>
-                    <h4>Funeral Service Web App</h4>
-                    <ul>
-                        <li>Developed a full-stack web application for funeral service management, streamlining logistics for a local mosque community</li>
-                        <li>Implemented input validation, role-based access control, and a RESTful backend with SQLite to ensure reliability and security</li>
-                        <li>Deployed on Heroku with continuous monitoring, achieving 99.9% uptime and supporting families throughout the pilot program</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <span class="timeline-date">Aug 2025 – Present</span>
-                    <h3>Undergraduate Researcher</h3>
-                    <h4>Automated Algorithm Design VIP, Georgia Tech</h4>
-                    <ul>
-                        <li>Exploring genetic algorithms and genetic programming with DEAP to study regression tasks and optimization strategies</li>
-                        <li>Experimenting with datasets such as Titanic while building benchmarking pipelines for evaluating algorithm performance</li>
-                        <li>Investigating methods to evolve hybrid algorithms that combine human-designed techniques with machine-driven innovation</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <span class="timeline-date">Jul 2025 – Present</span>
-                    <h3>Research Fellow</h3>
-                    <h4>Algoverse Research Fellowship</h4>
-                    <ul>
-                        <li>Researching adversarial robustness by combining DAN jailbreak strategies with automated pipelines like PAIR and GoAT</li>
-                        <li>Building benchmark pipelines with PyTorch, HarmBench, and more to measure attack success, efficiency, and transferability</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <span class="timeline-date">Dec 2024 – Present</span>
-                    <h3>Finance Principal</h3>
-                    <h4>Muslim Student Association</h4>
-                    <ul>
-                        <li>Oversee financial planning, vendor payments, and funding requests to ensure sustainable operations for 240 active members</li>
-                        <li>Work hand-in-hand with treasurer to manage budgets, calculate expenses, and allocate funding for 300+ attendee events</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <span class="timeline-date">Jan 2023 – Mar 2023</span>
-                    <h3>Machine Learning Intern</h3>
-                    <h4>InspiritAI</h4>
-                    <ul>
-                        <li>Developed a CNN pipeline for pneumonia detection classification, achieving 92% accuracy across diverse lung scan datasets</li>
-                        <li>Applied preprocessing and enhanced batching strategies to greatly reduce latency by 75%, optimizing inference performance</li>
-                        <li>Collaborated with technical advisors to deploy the trained model within a diagnostic demo environment for healthcare apps</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#home" class="brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12c2 2 4 2 6 0s4-2 6 0 4 2 6 0"/><path d="M2 18c2 2 4 2 6 0s4-2 6 0 4 2 6 0"/></svg>
+        Shazeb Wani
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li><a href="Shazeb_Wani_Resume.pdf" class="nav-resume" target="_blank" rel="noopener">Resume</a></li>
+      </ul>
     </div>
-</section>
+  </nav>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title">Skills & Technologies</h2>
-            
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Programming Languages</h3>
-                    <div class="skills-list">
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">JavaScript</span>
-                        <span class="skill-tag">Java</span>
-                        <span class="skill-tag">C</span>
-                        <span class="skill-tag">C++</span>
-                        <span class="skill-tag">TypeScript</span>
-                    </div>
-                </div>
-                
-                <div class="skill-category">
-                    <h3>Web Development</h3>
-                    <div class="skills-list">
-                        <span class="skill-tag">React</span>
-                        <span class="skill-tag">React Native</span>
-                        <span class="skill-tag">Flask</span>
-                        <span class="skill-tag">Django</span> 
-                        <span class="skill-tag">Vite</span>
-                        <span class="skill-tag">Node.js</span>
-                        <span class="skill-tag">Express.js</span>
-                        <span class="skill-tag">HTML5</span>
-                        <span class="skill-tag">CSS3</span>
-                        <span class="skill-tag">Firebase</span>
-                        <span class="skill-tag">SQL (PostgreSQL, MySQL, SQLite)</span>
-                    </div>
-                </div>
-                
-                <div class="skill-category">
-                    <h3>AI & Machine Learning</h3>
-                    <div class="skills-list">
-                        <span class="skill-tag">TensorFlow</span>
-                        <span class="skill-tag">PyTorch</span>
-                        <span class="skill-tag">Scikit-learn</span>
-                        <span class="skill-tag">Hugging Face</span>
-                        <span class="skill-tag">OpenAI API</span>
-                        <span class="skill-tag">NLP</span>
-                        <span class="skill-tag">Deep Learning</span>
-                    </div>
-                </div>
-                
-                <div class="skill-category">
-                    <h3>Tools & Platforms</h3>
-                    <div class="skills-list">
-                        <span class="skill-tag">Git</span>
-                        <span class="skill-tag">Docker</span>
-                        <span class="skill-tag">Redis</span>
-                        <span class="skill-tag">AWS</span>
-                        <span class="skill-tag">Stripe</span>
-                        <span class="skill-tag">Vercel</span>
-                        <span class="skill-tag">VS Code</span>
-                    </div>
-                </div>
-                
-                <div class="skill-category">
-                    <h3>Academic Skills</h3>
-                    <div class="skills-list">
-                        <span class="skill-tag">Physics</span>
-                        <span class="skill-tag">Calculus</span>
-                        <span class="skill-tag">Linear Algebra</span>
-                        <span class="skill-tag">Probability</span>
-                        <span class="skill-tag">Statistics</span>
-                        <span class="skill-tag">Discrete Math</span>
-                        <span class="skill-tag">Academic Writing</span>
-                    </div>
-                </div>
-                
-                <div class="skill-category">
-                    <h3>Lifestyle</h3>
-                    <div class="skills-list">
-                        <span class="skill-tag">Speaking</span>
-                        <span class="skill-tag">Music</span>
-                        <span class="skill-tag">Tennis</span>
-                        <span class="skill-tag">Spanish</span>
-                        <span class="skill-tag">Hindi</span>
-                        <span class="skill-tag">Arabic</span>
-                        <span class="skill-tag">Urdu</span>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Academic Coursework (Horizontal Scroll) -->
-            <div class="courses-section">
-                <h3>
-                    <i class="fas fa-graduation-cap gt-icon"></i>
-                    Academic Coursework
-                    <span class="gt-mascot">🐝</span>
-                </h3>
-                <div class="courses-scroll">
-                    <div class="course-item gt-course">
-                        <div class="gt-badge">GT</div>
-                        <h4>CS 1331 – Object-Oriented Programming in Java</h4>
-                        <p>Georgia Tech</p>
-                    </div>
-                    <div class="course-item gt-course">
-                        <div class="gt-badge">GT</div>
-                        <h4>CS 1332 – Data Structures & Algorithms</h4>
-                        <p>Georgia Tech</p>
-                    </div>
-                    <div class="course-item gt-course">
-                        <div class="gt-badge">GT</div>
-                        <h4>CS 2050 – Discrete Mathematics</h4>
-                        <p>Georgia Tech</p>
-                    </div>
-                    <div class="course-item gt-course">
-                        <div class="gt-badge">GT</div>
-                        <h4>CS 2110 – Computer Organization & Programming</h4>
-                        <p>Georgia Tech</p>
-                    </div>
-                    <div class="course-item gt-course">
-                        <div class="gt-badge">GT</div>
-                        <h4>CS 2340 – Objects and Design</h4>
-                        <p>Georgia Tech</p>
-                    </div>
-                    <div class="course-item gt-course">
-                        <div class="gt-badge">GT</div>
-                        <h4>CS 3510 – Design & Analysis of Algorithms</h4>
-                        <p>Georgia Tech</p>
-                    </div>
-                    <div class="course-item gt-course">
-                        <div class="gt-badge">GT</div>
-                        <h4>CS 3600 – Introduction to Artificial Intelligence</h4>
-                        <p>Georgia Tech</p>
-                    </div>
-                    <div class="course-item gt-course">
-                        <div class="gt-badge">GT</div>
-                        <h4>CS 3630 – Intro to Perception and Robotics</h4>
-                        <p>Georgia Tech</p>
-                    </div>
-                    <div class="course-item gt-course">
-                        <div class="gt-badge">GT</div>
-                        <h4>CS 4400 – Database Systems</h4>
-                        <p>Georgia Tech</p>
-                    </div>
-                    <div class="course-item gt-course">
-                        <div class="gt-badge">GT</div>
-                        <h4>MATH 1554 – Linear Algebra</h4>
-                        <p>Georgia Tech</p>
-                    </div>
-                    <div class="course-item gt-course">
-                        <div class="gt-badge">GT</div>
-                        <h4>MATH 2550 – Multivariable Calculus</h4>
-                        <p>Georgia Tech</p>
-                    </div>
-                </div>
-            </div>
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section id="home" class="hero">
+      <div class="bubble-field" id="bubbleHero"></div>
+
+      <div class="hero-content">
+        <p class="eyebrow">Software Engineer · AI Researcher</p>
+        <h1>Shazeb Wani</h1>
+        <p class="hero-lede">
+          I build full-stack products and research the machine learning systems behind them — a
+          Computer Science senior at Georgia Tech, founder of Univo, and a contributor to a GECCO 2026
+          paper on LLM-guided neural architecture search.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View My Work</a>
+          <a href="#contact" class="btn btn-ghost">Get In Touch</a>
         </div>
+      </div>
+
+      <a href="#about" class="scroll-cue">
+        <span>Scroll</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+      </a>
+
+      <div class="wave-stack" aria-hidden="true">
+        <svg class="wave-back" viewBox="0 0 2400 160" preserveAspectRatio="none"><path fill="#0f4a56" d="M0,80 C 200,160 400,0 600,80 C 800,160 1000,0 1200,80 C 1400,160 1600,0 1800,80 C 2000,160 2200,0 2400,80 L 2400,160 L 0,160 Z"/></svg>
+        <svg class="wave-mid" viewBox="0 0 2400 160" preserveAspectRatio="none"><path fill="#146873" d="M0,100 C 200,20 400,140 600,70 C 800,0 1000,140 1200,70 C 1400,0 1600,140 1800,70 C 2000,0 2200,140 2400,70 L 2400,160 L 0,160 Z"/></svg>
+        <svg class="wave-front" viewBox="0 0 2400 160" preserveAspectRatio="none"><path fill="#1e8c98" d="M0,120 C 300,40 600,150 900,90 C 1200,20 1500,150 1800,90 C 2000,40 2200,120 2400,100 L 2400,160 L 0,160 Z"/></svg>
+        <svg class="wave-crest" viewBox="0 0 2400 160" preserveAspectRatio="none"><path fill="#2fe0ff" fill-opacity="0.25" d="M0,140 C 250,110 500,150 750,125 C 1000,100 1250,150 1500,125 C 1750,100 2000,150 2250,125 C 2350,115 2400,120 2400,120 L 2400,160 L 0,160 Z"/></svg>
+      </div>
     </section>
-  
 
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="about">
+      <div class="bubble-field" id="bubbleAbout"></div>
+      <div class="section-inner">
+        <span class="section-tag reveal">01 — About</span>
+        <div class="about-grid">
+          <div class="about-photo reveal">
+            <img src="assets/profile3.jpg" alt="Shazeb Wani" />
+          </div>
+          <div class="about-text">
+            <p class="reveal">
+              I'm a Computer Science student at Georgia Tech — concentrating in Intelligence &amp; Information
+              Internetworks, graduating December 2026 — working at the intersection of software engineering
+              and applied AI: building production systems and researching where machine learning models can
+              (and can't) be trusted.
+            </p>
+            <p class="reveal">
+              I'm the founder of <strong>Univo</strong>, and I've interned as a software engineer at
+              <strong>Fannie Mae</strong> and <strong>Hachi</strong>. On the research side, I'm a contributor
+              to a GECCO 2026 paper on LLM-guided neural architecture search, and I spent last year
+              red-teaming LLMs as an Algoverse Research Fellow.
+            </p>
+            <p class="reveal">
+              Outside of code, I founded <strong>SCOV</strong>, a free computer-science outreach program
+              that's reached 200+ students across the DMV, and I serve as Finance Principal for Georgia
+              Tech's Muslim Student Association.
+            </p>
 
-    <!-- Projects Section -->
+            <div class="stats reveal">
+              <div>
+                <div class="stat-num">3.81</div>
+                <div class="stat-label">Georgia Tech GPA</div>
+              </div>
+              <div>
+                <div class="stat-num">GECCO '26</div>
+                <div class="stat-label">Paper Contributor</div>
+              </div>
+              <div>
+                <div class="stat-num">200+</div>
+                <div class="stat-label">Students Taught (SCOV)</div>
+              </div>
+            </div>
+
+            <div class="skills reveal">
+              <div class="skill-row">
+                <span class="skill-label">Languages</span>
+                <div class="chips">
+                  <span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Java</span><span class="chip">C++</span><span class="chip">SQL</span><span class="chip">MATLAB</span>
+                </div>
+              </div>
+              <div class="skill-row">
+                <span class="skill-label">Frameworks</span>
+                <div class="chips">
+                  <span class="chip">React</span><span class="chip">React Native</span><span class="chip">Next.js</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">Django</span>
+                </div>
+              </div>
+              <div class="skill-row">
+                <span class="skill-label">AI / ML</span>
+                <div class="chips">
+                  <span class="chip">PyTorch</span><span class="chip">NumPy</span><span class="chip">Pandas</span><span class="chip">LLM APIs</span><span class="chip">Embeddings</span><span class="chip">HarmBench</span>
+                </div>
+              </div>
+              <div class="skill-row">
+                <span class="skill-label">Systems &amp; Cloud</span>
+                <div class="chips">
+                  <span class="chip">AWS (S3, DynamoDB)</span><span class="chip">Firebase</span><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Redis</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span>
+                </div>
+              </div>
+              <div class="skill-row">
+                <span class="skill-label">Certified</span>
+                <div class="chips">
+                  <span class="chip">AWS Certified Cloud Practitioner</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="experience">
+      <div class="bubble-field" id="bubbleExp"></div>
+      <div class="section-inner">
+        <span class="section-tag reveal">02 — Experience</span>
+        <h2 class="reveal">Where I've built things</h2>
+
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <div class="tl-period">Jun 2026 – Aug 2026</div>
+            <div class="tl-role">Software Development Engineer Intern, Hedge Accounting</div>
+            <div class="tl-org">Fannie Mae</div>
+            <ul class="tl-points">
+              <li>Built an AWS/Python regression-testing framework for hedge-accounting models, replacing a half-day manual process with a 5-minute automated run across 10 datasets (~50x faster).</li>
+              <li>Engineered data-capture and comparison tooling across S3, DynamoDB, and SQL-scripted Parquet outputs, validating 4 data-validation methodologies in a single automated run.</li>
+              <li>Owned debugging and root-cause analysis across CI-integrated regression suites, hardening production QA reliability ahead of releases.</li>
+            </ul>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="tl-period">Aug 2025 – Present</div>
+            <div class="tl-role">Undergraduate Researcher — Contributor, GECCO 2026 paper</div>
+            <div class="tl-org">Automated Algorithm Design VIP, Georgia Tech</div>
+            <ul class="tl-points">
+              <li>Developed LLM-guided surrogate models that encode neural architectures as PyTorch code and embed them with a frozen CodeLlama model, eliminating expensive NAS-specific fine-tuning.</li>
+              <li>Integrated the surrogate into the BANANAS search algorithm on NAS-Bench-201, cutting evaluations needed to reach a near-optimal CIFAR-100 architecture by 34%.</li>
+              <li>Ran 100-trial cross-validation on H100/HPC clusters across the full 15,625-architecture search space.</li>
+            </ul>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="tl-period">Jul 2025 – Jan 2026</div>
+            <div class="tl-role">Research Fellow</div>
+            <div class="tl-org">Algoverse Research Fellowship</div>
+            <ul class="tl-points">
+              <li>Built PyTorch and HarmBench evaluation benchmarks measuring LLM robustness and adversarial attack transferability across multiple jailbreak categories.</li>
+              <li>Developed a hybrid red-teaming method blending automated and human-generated jailbreaking, matching the DAN baseline on HarmBench evaluations.</li>
+            </ul>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="tl-period">May 2025 – Present</div>
+            <div class="tl-role">Founder / Full-Stack Engineer</div>
+            <div class="tl-org">Univo (Startup)</div>
+            <ul class="tl-points">
+              <li>Built a cross-platform marketplace in React Native and Node.js — listings, search, filtering, and end-to-end payment flows.</li>
+              <li>Implemented Stripe transaction pipelines with Express.js webhooks, handling retries and idempotency for reliable payments.</li>
+              <li>Designed object-oriented TypeScript REST APIs on Firebase for real-time sync across clients.</li>
+            </ul>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="tl-period">Jan 2025 – Jul 2025</div>
+            <div class="tl-role">Software Engineer Intern</div>
+            <div class="tl-org">Hachi LLC</div>
+            <ul class="tl-points">
+              <li>Built a post-meeting analytics dashboard for a Zoom App with near-real-time (&lt;3s) updates across 100+ active users.</li>
+              <li>Integrated the Zoom SDK and OAuth 2.0, securely managing data and access tokens for 200+ active accounts.</li>
+              <li>Optimized backend services with REST APIs and Redis caching, cutting request overhead 40%+.</li>
+            </ul>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="tl-period">Dec 2024 – Present</div>
+            <div class="tl-role">Finance Principal</div>
+            <div class="tl-org">Georgia Tech Muslim Student Association</div>
+            <ul class="tl-points">
+              <li>Leading a 10-person team managing a $30K budget and financial operations for 240+ members and 300+-attendee events.</li>
+              <li>Delivered major annual events at ~20% of the prior year's cost while maintaining event quality.</li>
+            </ul>
+          </li>
+
+          <li class="timeline-item reveal">
+            <div class="tl-period">Aug 2022 – Present</div>
+            <div class="tl-role">Founder</div>
+            <div class="tl-org">SCOV</div>
+            <ul class="tl-points">
+              <li>Founded and scaled a free computer-science outreach program to 200+ students (grades 3–9) across 3 DMV counties, doubling summer enrollment year over year.</li>
+              <li>Independently designed and taught a Scratch, JavaScript, and web-development curriculum across 3 cohorts a year.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
     <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">Projects</h2>
+      <div class="bubble-field" id="bubbleProj"></div>
+      <div class="section-inner">
+        <span class="section-tag reveal">03 — Projects</span>
+        <h2 class="reveal">Things I've shipped &amp; explored</h2>
 
-            <div class="project-tabs">
-                <button class="tab-button active" data-tab="all">All Projects</button>
-                <button class="tab-button" data-tab="web">Web Development</button>
-                <button class="tab-button" data-tab="ai">AI/ML</button>
-                <button class="tab-button" data-tab="mobile">Mobile</button>
+        <div class="project-grid">
+
+          <div class="project-card reveal">
+            <div class="project-thumb"><img src="assets/projects/univo.png" alt="Univo" /></div>
+            <div class="project-body">
+              <div class="project-top"><span class="project-title">Univo</span><span class="status-pill">Building</span></div>
+              <p class="project-desc">Student marketplace app with authentication, listings, and Stripe payments.</p>
+              <div class="project-tags"><span class="tag">React Native</span><span class="tag">Node.js</span><span class="tag">Firebase</span><span class="tag">Stripe</span></div>
             </div>
+          </div>
 
-            <!-- All Projects -->
-            <div id="all-projects" class="project-grid active">
-
-                <!-- Agricultural Productivity Forecast -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/projects/forecast.png" alt="Automated Algorithm Design Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                      <h3>Agricultural Productivity Forecast</h3>
-                      <p>
-                        Remote-sensing segmentation pipeline leveraging Sentinel-2 to replace clouded Landsat scenes, histogram
-                        normalization for contrast, and tuned training (AdamW, Dice/Tversky losses) for higher accuracy and faster convergence.
-                      </p>
-                      <div class="project-tech">
-                        <span>Python</span><span>PyTorch</span><span>Google Earth Engine</span>
-                        <span>Sentinel-2</span><span>Remote Sensing</span>
-                      </div>
-                      <div class="project-links">
-                        <a href="#" target="_blank"><i class="fab fa-github"></i> Code (Private)</a>
-                      </div>
-                    </div>
-                  </div>
-
-                <!-- Atlob (Web) -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/projects/atlob.png" alt="Atlob Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                        <h3>Atlob</h3>
-                        <p>QR code ordering system enabling seamless table-side food ordering and payments across hospitality venues. Successfully secured $500,000 in investment funding.</p>
-                        <div class="project-tech">
-                            <span>React</span><span>Node.js</span><span>MySQL</span><span>WebSockets</span><span>Firebase</span><span>AWS</span><span>Stripe</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" target="_blank"><i class="fas fa-lock"></i> Internal Only</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Automated Algorithm & Design (AI) -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/projects/emade.png" alt="Automated Algorithm Design Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                        <h3>Automated Algorithm & Design (VIP)</h3>
-                        <p>Framework to evolve hybrid algorithms from human baselines and study them for new insights.</p>
-                        <div class="project-tech">
-                            <span>Python</span><span>Search/Optimization</span><span>Research</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" target="_blank"><i class="fas fa-flask"></i> In Progress</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Hachi Zoom App (Web) -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/projects/hachi.jpg" alt="Hachi Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                        <h3>Hachi</h3>
-                        <p>Live meeting tool with real-time transcript sync, agendas, and analytics with low-latency caching.</p>
-                        <div class="project-tech">
-                            <span>Node.js</span><span>Redis</span><span>React</span><span>Firebase</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" target="_blank"><i class="fab fa-github"></i> Code (Private)</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- LLM Jailbreaking Eval (AI) -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/projects/llm-eval.png" alt="LLM Jailbreaking Evaluation Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                        <h3>LLM Jailbreaking Bias Evaluation</h3>
-                        <p>Researching systematic jailbreaks to induce biased outputs; building an evaluation harness.</p>
-                        <div class="project-tech">
-                            <span>Python</span><span>Hugging Face</span><span>OpenAI API</span><span>Evaluation</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" target="_blank"><i class="fas fa-flask"></i> In Progress</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Modah (Web) -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/projects/Modah.jpg" alt="Modah Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                        <h3>Modah</h3>
-                        <p>Personalized fashion hub for trend exploration and curated styles; rebuilt backend for real-time sync.</p>
-                        <div class="project-tech">
-                            <span>React</span><span>Node.js</span><span>Firebase</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/ShazebWani/Modah" target="_blank"><i class="fab fa-github"></i> Code</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Muslim Tech Collaborative (Web) -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/projects/muslim-tech.png" alt="Muslim Tech Colab Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                        <h3>Muslim Tech Colab</h3>
-                        <p>Flask-based funeral services app with SQLite backend, and OpenEMR integrated app made for Masjid Al-Farooq.</p>
-                        <div class="project-tech">
-                            <span>Flask</span><span>SQLite</span><span>Django</span><span>React</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://www.muslimtech.org/" target="_blank"><i class="fas fa-external-link-alt"></i> Website</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pneumonia Detection (AI) -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/projects/pnum.jpeg" alt="Pneumonia Detection Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                        <h3>Pneumonia Detection (VGG-16)</h3>
-                        <p>CNN trained on chest X-rays; 92% test accuracy with preprocessing to cut false negatives by ~15%.</p>
-                        <div class="project-tech">
-                            <span>Python</span><span>TensorFlow/Keras</span><span>Scikit-learn</span><span>NumPy</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Trimify (Web) -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/projects/trimify.png" alt="Trimify Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                        <h3>Trimify</h3>
-                        <p>An all-in-one platform for barbershops to create branded sites, manage bookings, and showcase services.</p>
-                        <div class="project-tech">
-                            <span>React</span><span>Node.js</span><span>Express</span><span>Stripe</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/ShazebWani/Trimify" target="_blank"><i class="fab fa-github"></i> Code</a>
-                            <a href="https://trytrimify.com" target="_blank"><i class="fas fa-external-link-alt"></i> Waitlist</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Univo (Mobile) -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/projects/univo.png" alt="Univo Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                        <h3>Univo</h3>
-                        <p>Student marketplace app with auth, listings, and Stripe payments.</p>
-                        <div class="project-tech">
-                            <span>React Native</span><span>Node.js</span><span>Firebase</span><span>Stripe</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/ShazebWani/univo" target="_blank"><i class="fab fa-github"></i> Code</a>
-                            <a href="https://tryunivo.com" target="_blank"><i class="fas fa-external-link-alt"></i> Waitlist</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Vyta (Web) -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/projects/vyta.png" alt="Vyta Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                        <h3>Vyta</h3>
-                        <p>Social platform linked with workouts; uses Gemini for personalized routine recommendations.</p>
-                        <div class="project-tech">
-                            <span>React</span><span>Node.js</span><span>Gemini API</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/ShazebWani/Vyta" target="_blank"><i class="fab fa-github"></i> Code</a>
-                        </div>
-                    </div>
-                </div>
-                  
+          <div class="project-card reveal">
+            <div class="project-thumb"><img src="assets/projects/hachi.jpg" alt="Hachi" /></div>
+            <div class="project-body">
+              <div class="project-top"><span class="project-title">Hachi</span><span class="status-pill">Private</span></div>
+              <p class="project-desc">Live-meeting Zoom App with in-meeting analytics, OAuth-protected routes, and low-latency Redis rollups.</p>
+              <div class="project-tags"><span class="tag">React</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Docker</span></div>
             </div>
-            <!-- /All Projects -->
+          </div>
 
-            <!-- Web Development -->
-            <div id="web-projects" class="project-grid">
-                <!-- Atlob (Web) -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/projects/atlob.png" alt="Atlob Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                        <h3>Atlob</h3>
-                        <p>QR code ordering system enabling seamless table-side food ordering and payments across hospitality venues. Successfully secured $500,000 in investment funding.</p>
-                        <div class="project-tech">
-                            <span>React</span><span>Node.js</span><span>MySQL</span><span>WebSockets</span><span>Firebase</span><span>AWS</span><span>Stripe</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" target="_blank"><i class="fas fa-lock"></i> Internal Only</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Hachi -->
-                <div class="project-card">
-                    <div class="project-image">
-                      <img src="assets/projects/hachi.jpg" alt="Hachi Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                      <h3>Hachi</h3>
-                      <p>Live meeting Zoom App with in-meeting analytics, OAuth-protected routes, and low-latency rollups via Redis caching.</p>
-                      <div class="project-tech">
-                        <span>React</span><span>Express</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span><span>Zoom Apps SDK</span>
-                      </div>
-                      <div class="project-links">
-                        <a href="#" target="_blank"><i class="fab fa-github"></i> Code (Private)</a>
-                      </div>
-                    </div>
-                  </div>
-                <!-- Modah -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/projects/modah.jpg" alt="Modah Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                        <h3>Modah</h3>
-                        <p>Personalized fashion discovery with real-time backend updates.</p>
-                        <div class="project-tech">
-                            <span>React</span><span>Node.js</span><span>Firebase</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/ShazebWani/Modah" target="_blank"><i class="fab fa-github"></i> Code</a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Muslim Tech -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/projects/muslim-tech.png" alt="Muslim Tech Colab Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                        <h3>Muslim Tech Colab</h3>
-                        <p>Flask-based funeral services app with SQLite backend, deployed and currently in use.</p>
-                        <div class="project-tech">
-                            <span>Flask</span><span>SQLite</span><span>Django</span><span>React</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://www.muslimtech.org/" target="_blank"><i class="fas fa-external-link-alt"></i> Website</a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Trimify -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/projects/trimify.png" alt="Trimify Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                        <h3>Trimify</h3>
-                        <p>Branded sites, bookings, and service management for barbershops.</p>
-                        <div class="project-tech">
-                            <span>React</span><span>Node.js</span><span>Express</span><span>Stripe</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/ShazebWani/Trimify" target="_blank"><i class="fab fa-github"></i> Code</a>
-                            <a href="https://trytrimify.com" target="_blank"><i class="fas fa-external-link-alt"></i> Waitlist</a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Vyta -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/projects/vyta.png" alt="Vyta Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                        <h3>Vyta</h3>
-                        <p>Social platform linked with workouts; uses Gemini for personalized routine recommendations.</p>
-                        <div class="project-tech">
-                            <span>React</span><span>Node.js</span><span>Gemini API</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/ShazebWani/Vyta" target="_blank"><i class="fab fa-github"></i> Code</a>
-                        </div>
-                    </div>
-                </div>
+          <div class="project-card reveal">
+            <div class="project-thumb"><img src="assets/projects/vyta.png" alt="Vyta" /></div>
+            <div class="project-body">
+              <div class="project-top"><span class="project-title">Vyta</span><span class="status-pill">Concept</span></div>
+              <p class="project-desc">Social platform linked to workouts, using the Gemini API for personalized routine recommendations. Not yet built.</p>
+              <div class="project-tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Gemini API</span></div>
             </div>
-            <!-- /Web Development -->
+          </div>
 
-            <!-- AI/ML -->
-            <div id="ai-projects" class="project-grid">
-
-                <!-- Agricultural Productivity Forecast -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/projects/forecast.png" alt="Automated Algorithm Design Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                      <h3>Agricultural Productivity Forecast</h3>
-                      <p>
-                        Utilized Sentinel-2 to cut 170 clouded/low-quality samples, applied histogram normalization for multispectral contrast,
-                        and tuned AdamW with Dice/Tversky losses—improving segmentation accuracy by ~13% and speeding convergence ~21%.
-                      </p>
-                      <div class="project-tech">
-                        <span>Python</span><span>PyTorch</span><span>Google Earth Engine</span>
-                        <span>AdamW</span><span>Dice Loss</span><span>Tversky Loss</span>
-                      </div>
-                      <div class="project-links">
-                        <a href="#" target="_blank"><i class="fab fa-github"></i> Code (Private)</a>
-                      </div>
-                    </div>
-                  </div>
-                  
-                <!-- Automated Algorithm & Design -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/projects/emade.png" alt="Automated Algorithm Design Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                        <h3>Automated Algorithm & Design (VIP)</h3>
-                        <p>Evolving hybrid algorithms from human baselines to inspire new methods.</p>
-                        <div class="project-tech">
-                            <span>Python</span><span>Search/Optimization</span><span>Research</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" target="_blank"><i class="fas fa-flask"></i> In Progress</a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Jailbreaking Eval -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/projects/llm-eval.png" alt="LLM Jailbreaking Evaluation Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                        <h3>LLM Jailbreaking Bias Evaluation</h3>
-                        <p>Evaluation suite for bias-inducing jailbreak prompts; WIP.</p>
-                        <div class="project-tech">
-                            <span>Python</span><span>Hugging Face</span><span>OpenAI API</span><span>Evaluation</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" target="_blank"><i class="fas fa-flask"></i> In Progress</a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Pneumonia -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/projects/pnum.jpeg" alt="Pneumonia Detection Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                        <h3>Pneumonia Detection (VGG-16)</h3>
-                        <p>92% test accuracy; preprocessing reduced false negatives ~15%.</p>
-                        <div class="project-tech">
-                            <span>Python</span><span>TensorFlow/Keras</span><span>Scikit-learn</span><span>NumPy</span>
-                        </div>
-                    </div>
-                </div>
+          <div class="project-card reveal">
+            <div class="project-thumb"><img src="assets/projects/muslim-tech.png" alt="Muslim Tech Colab" /></div>
+            <div class="project-body">
+              <div class="project-top"><span class="project-title">Muslim Tech Colab</span><span class="status-pill">Live</span></div>
+              <p class="project-desc">Flask-based funeral-services app with an OpenEMR-integrated backend, built &amp; deployed for Masjid Al-Farooq.</p>
+              <div class="project-tags"><span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">Django</span></div>
             </div>
-            <!-- /AI/ML -->
+          </div>
 
-            <!-- Mobile -->
-            <div id="mobile-projects" class="project-grid">
-                <!-- Univo -->
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="assets/projects/univo-full.png" alt="Univo Project" class="project-img">
-                    </div>
-                    <div class="project-content">
-                        <h3>Univo</h3>
-                        <p>Marketplace mobile app with auth, listings, and Stripe payments.</p>
-                        <div class="project-tech">
-                            <span>React Native</span><span>Node.js</span><span>Firebase</span><span>Stripe</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/ShazebWani/univo" target="_blank"><i class="fab fa-github"></i> Code</a>
-                            <a href="https://tryunivo.com" target="_blank"><i class="fas fa-external-link-alt"></i> Waitlist</a>
-                        </div>
-                    </div>
-                </div>
+          <div class="project-card reveal">
+            <div class="project-thumb"><img src="assets/projects/llm-eval.png" alt="LLM Jailbreaking Bias Evaluation" /></div>
+            <div class="project-body">
+              <div class="project-top"><span class="project-title">LLM Jailbreak Bias Eval</span><span class="status-pill">Research</span></div>
+              <p class="project-desc">Researching systematic jailbreaks that induce biased outputs, and building an evaluation harness to measure them.</p>
+              <div class="project-tags"><span class="tag">Python</span><span class="tag">Hugging Face</span><span class="tag">OpenAI API</span></div>
             </div>
-            <!-- /Mobile -->
+          </div>
+
+          <div class="project-card reveal">
+            <div class="project-thumb"><img src="assets/projects/forecast.png" alt="Agricultural Productivity Forecast" /></div>
+            <div class="project-body">
+              <div class="project-top"><span class="project-title">Agricultural Forecast</span><span class="status-pill">Research</span></div>
+              <p class="project-desc">Sentinel-2 segmentation pipeline tuned with AdamW &amp; Dice/Tversky losses — +13% accuracy, ~21% faster convergence.</p>
+              <div class="project-tags"><span class="tag">PyTorch</span><span class="tag">Earth Engine</span></div>
+            </div>
+          </div>
+
+          <div class="project-card reveal">
+            <div class="project-thumb"><img src="assets/projects/emade.png" alt="EMADE" /></div>
+            <div class="project-body">
+              <div class="project-top"><span class="project-title">EMADE</span><span class="status-pill">Research</span></div>
+              <p class="project-desc">Evolving hybrid algorithms from human baselines with genetic programming, on Georgia Tech's Automated Algorithm Design VIP.</p>
+              <div class="project-tags"><span class="tag">Python</span><span class="tag">DEAP</span><span class="tag">Optimization</span></div>
+            </div>
+          </div>
 
         </div>
+      </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- ============ CONTACT ============ -->
     <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>Let's Connect</h3>
-                    <p>I'm always interested in new opportunities, collaborations, and interesting projects. Feel free to reach out if you'd like to work together or just want to say hello!</p>
-                    <div class="contact-details">
-                        <div class="contact-item">
-                            <i class="fas fa-envelope"></i>
-                            <span>shazeb.wani@gmail.com</span>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-phone"></i>
-                            <span>+1 (703) 883-7001</span>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Northern Virginia</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="contact-form">
-                    <form id="contactForm">
-                        <div class="form-group">
-                            <label for="name">Name</label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="subject">Subject</label>
-                            <input type="text" id="subject" name="subject" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="message" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-paper-plane"></i>
-                            Send Message
-                        </button>
-                    </form>
-                </div>
+      <div class="bubble-field" id="bubbleContact"></div>
+      <div class="section-inner">
+        <span class="section-tag reveal">04 — Contact</span>
+        <h2 class="reveal">Let's talk</h2>
+        <p class="contact-lede reveal">
+          I'm always interested in new opportunities, collaborations, and interesting projects.
+          Reach out if you'd like to work together — or just want to say hello.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="contact-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg>
+              <a href="mailto:shazeb.wani@gmail.com">shazeb.wani@gmail.com</a>
             </div>
+            <div class="contact-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+17038837001">+1 (703) 883-7001</a>
+            </div>
+            <div class="contact-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Northern Virginia</span>
+            </div>
+
+            <div class="social-row">
+              <a class="social-link" href="https://github.com/shazebwani" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.52c0 4.84 3.14 8.94 7.5 10.39.55.1.75-.24.75-.53 0-.26-.01-1.13-.02-2.05-3.05.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.6-1.22-1.6-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.67 2.57 1.19 3.2.91.1-.71.38-1.19.7-1.46-2.44-.28-5-1.22-5-5.42 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.02 1.13a10.5 10.5 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.75 1.13 2.95 0 4.21-2.57 5.14-5.02 5.41.39.34.74 1.02.74 2.06 0 1.49-.01 2.68-.01 3.05 0 .29.2.64.76.53 4.36-1.46 7.49-5.56 7.49-10.39C23.02 5.24 18.27.5 12 .5z"/></svg>
+              </a>
+              <a class="social-link" href="https://www.linkedin.com/in/shazebwani/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <form id="contactForm" class="contact-form reveal" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required />
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="What's this about?" required />
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell me a bit more..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message</button>
+          </form>
         </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2024 Shazeb Wani. All rights reserved.</p>
-                <div class="footer-links">
-                    <a href="#home">Home</a>
-                    <a href="#about">About</a>
-                    <a href="#projects">Projects</a>
-                    <a href="#contact">Contact</a>
-                </div>
-            </div>
-        </div>
-    </footer>
+  </main>
 
-    <script src="script.js"></script>
+  <footer class="footer">
+    <div class="section-inner footer-inner">
+      <span>© 2026 Shazeb Wani. All rights reserved.</span>
+      <a href="#home" class="to-surface">Back to surface ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
