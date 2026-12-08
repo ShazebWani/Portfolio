@@ -40,96 +40,115 @@ function updateActiveNav() {
 window.addEventListener('scroll', updateActiveNav, { passive: true });
 updateActiveNav();
 
-// ---------------- Hero: architecture search illustration ----------------
-// A 25x25 grid of candidate networks over a made-up accuracy landscape.
-// A guided search samples a few at random, then mostly mutates the best
-// candidates found so far, until it lands on the global optimum.
+// ---------------- Hero: MAP-Elites archive illustration ----------------
+// A 32x32 archive (1,024 cells) of walking styles. Each step an emitter
+// picks a parent elite, an "LLM" mutates it, and the trained child lands in
+// a nearby cell. It takes that cell if the cell is empty or it scores higher.
+// Corners are unreachable, like gaits with neither foot ever on the ground.
 
-(function searchFigure() {
+(function archiveFigure() {
   const canvas = document.getElementById('searchCanvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   const evalEl = document.getElementById('evalCount');
+  const cellEl = document.getElementById('cellCount');
   const bestEl = document.getElementById('bestScore');
   const rerun = document.getElementById('rerunSearch');
 
-  const N = 25;
-  const STEP_MS = 55;
-  const INK = [20, 33, 61];
+  const N = 32;
+  const BUDGET = 320;
+  const STEP_MS = 45;
+  const INK = '20, 33, 61';
   const RULE = '#c8d0dc';
   const SIGNAL = '#2b44ff';
 
-  let fitness, evaluated, order, links, best, globalIdx, done, timer, visible = true, w = 0, h = 0, dpr = 1;
+  let quality, reachable, archive, filled, trained, links, latest, best, done, timer, visible = true, w = 0, h = 0;
 
   const idx = (x, y) => y * N + x;
   const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
-  const toAcc = (f) => `${(46 + 27.6 * f).toFixed(1)}%`;
+  const toReturn = (q) => Math.round(1500 + 5000 * q).toLocaleString('en-US');
 
-  function makeLandscape() {
-    const bumps = Array.from({ length: 5 }, (_, i) => ({
-      x: 2 + Math.random() * (N - 4),
-      y: 2 + Math.random() * (N - 4),
-      s: 2.5 + Math.random() * 4,
-      a: i === 0 ? 1 : 0.35 + Math.random() * 0.45,
+  function makeWorld() {
+    quality = new Float32Array(N * N);
+    reachable = new Uint8Array(N * N);
+    const peaks = Array.from({ length: 4 }, (_, i) => ({
+      x: 8 + Math.random() * 16, y: 8 + Math.random() * 16, s: 3 + Math.random() * 5, a: i === 0 ? 1 : 0.5 + Math.random() * 0.35,
     }));
-    const f = new Float32Array(N * N);
-    let max = -Infinity, min = Infinity;
+    const wobble = Array.from({ length: 4 }, () => Math.random() * Math.PI * 2);
+    let max = 0;
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-      let v = 0;
-      for (const b of bumps) v += b.a * Math.exp(-((x - b.x) ** 2 + (y - b.y) ** 2) / (2 * b.s * b.s));
-      v += Math.random() * 0.08;
-      f[idx(x, y)] = v;
-      if (v > max) { max = v; globalIdx = idx(x, y); }
-      if (v < min) min = v;
+      const dx = (x - 15.5) / 15.5, dy = (y - 15.5) / 15.5;
+      const ang = Math.atan2(dy, dx);
+      const edge = 0.86 + 0.1 * Math.sin(3 * ang + wobble[0]) + 0.06 * Math.sin(5 * ang + wobble[1]);
+      reachable[idx(x, y)] = Math.hypot(dx, dy) < edge ? 1 : 0;
+      let q = 0.12;
+      for (const p of peaks) q += p.a * Math.exp(-((x - p.x) ** 2 + (y - p.y) ** 2) / (2 * p.s * p.s));
+      quality[idx(x, y)] = q;
+      if (q > max) max = q;
     }
-    for (let i = 0; i < f.length; i++) f[i] = (f[i] - min) / (max - min);
-    return f;
+    for (let i = 0; i < quality.length; i++) quality[i] /= max;
   }
 
   function reset() {
-    fitness = makeLandscape();
-    evaluated = new Uint8Array(N * N);
-    order = [];
+    makeWorld();
+    archive = new Float32Array(N * N).fill(-1);
+    filled = [];
+    trained = 0;
     links = [];
+    latest = -1;
     best = -1;
     done = false;
   }
 
-  function evaluate(i, parent) {
-    evaluated[i] = 1;
-    order.push(i);
-    if (parent != null) links.push([parent, i]);
-    if (links.length > 14) links.shift();
-    if (best < 0 || fitness[i] > fitness[best]) best = i;
-    if (i === globalIdx || order.length >= 200) done = true;
+  function place(i, parent) {
+    trained++;
+    latest = i;
+    if (parent != null) { links.push([parent, i]); if (links.length > 12) links.shift(); }
+    if (i >= 0 && reachable[i]) {
+      const score = quality[i] * (0.55 + 0.45 * Math.random());
+      if (archive[i] < 0) filled.push(i);
+      if (score > archive[i]) archive[i] = score;
+      if (best < 0 || archive[i] > archive[best]) best = i;
+    }
+    if (trained >= BUDGET) done = true;
   }
 
-  function randomUnevaluated() {
-    let i;
-    do { i = Math.floor(Math.random() * N * N); } while (evaluated[i]);
-    return i;
+  function neighbours(i) {
+    const x = i % N, y = Math.floor(i / N); let n = 0;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const nx = x + dx, ny = y + dy;
+      if ((dx || dy) && nx >= 0 && ny >= 0 && nx < N && ny < N && archive[idx(nx, ny)] >= 0) n++;
+    }
+    return n;
   }
 
   function step() {
     if (done) return;
-    if (order.length < 10 || Math.random() < 0.15) { evaluate(randomUnevaluated(), null); return; }
-    // mutate one of the top few candidates found so far
-    const top = [...order].sort((a, b) => fitness[b] - fitness[a]).slice(0, 4);
-    const parent = top[Math.floor(Math.random() * top.length)];
-    const px = parent % N, py = Math.floor(parent / N);
-    for (let tries = 0; tries < 40; tries++) {
-      const r = 1.2 + Math.random() * 2.2;
-      const x = Math.round(px + gauss() * r), y = Math.round(py + gauss() * r);
-      if (x < 0 || y < 0 || x >= N || y >= N) continue;
-      const i = idx(x, y);
-      if (!evaluated[i]) { evaluate(i, parent); return; }
+    if (filled.length < 8) {
+      // seed genes: similar behaviours near the middle
+      const x = Math.round(15.5 + gauss() * 3), y = Math.round(15.5 + gauss() * 3);
+      place(idx(Math.max(0, Math.min(N - 1, x)), Math.max(0, Math.min(N - 1, y))), null);
+      return;
     }
-    evaluate(randomUnevaluated(), null);
+    const r = Math.random();
+    let parent;
+    if (r < 0.34) parent = filled[Math.floor(Math.random() * filled.length)];              // uniform
+    else if (r < 0.67) {                                                                    // sparse
+      const sample = Array.from({ length: 6 }, () => filled[Math.floor(Math.random() * filled.length)]);
+      parent = sample.sort((a, b) => neighbours(a) - neighbours(b))[0];
+    } else {                                                                                // directional
+      const sample = Array.from({ length: 6 }, () => filled[Math.floor(Math.random() * filled.length)]);
+      parent = sample.sort((a, b) => archive[b] - archive[a])[0];
+    }
+    const px = parent % N, py = Math.floor(parent / N);
+    const spread = 1.2 + Math.random() * 1.8;
+    const x = Math.round(px + gauss() * spread), y = Math.round(py + gauss() * spread);
+    place(x < 0 || y < 0 || x >= N || y >= N ? -1 : idx(x, y), parent);
   }
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = rect.width; h = rect.height;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
@@ -138,52 +157,46 @@ updateActiveNav();
   }
 
   function draw() {
-    if (!fitness || !w) return;
+    if (!archive || !w) return;
     ctx.clearRect(0, 0, w, h);
-    const pad = Math.max(18, w * 0.05);
-    const bottom = 40;
+    const pad = Math.max(16, w * 0.045);
+    const bottom = 42;
     const size = Math.min(w - pad * 2, h - pad - bottom);
     const cell = size / N;
     const ox = (w - size) / 2, oy = pad;
     const cx = (i) => ox + (i % N + 0.5) * cell;
     const cy = (i) => oy + (Math.floor(i / N) + 0.5) * cell;
 
-    // search trace
     ctx.lineWidth = 1;
     links.forEach(([a, b], k) => {
-      ctx.strokeStyle = `rgba(43, 68, 255, ${0.08 + 0.3 * (k / links.length)})`;
+      if (b < 0) return;
+      ctx.strokeStyle = `rgba(43, 68, 255, ${0.08 + 0.32 * (k / links.length)})`;
       ctx.beginPath(); ctx.moveTo(cx(a), cy(a)); ctx.lineTo(cx(b), cy(b)); ctx.stroke();
     });
 
-    const latest = order[order.length - 1];
+    const sq = cell * 0.78;
     for (let i = 0; i < N * N; i++) {
       const x = cx(i), y = cy(i);
-      ctx.beginPath();
-      if (!evaluated[i]) {
+      if (archive[i] < 0) {
+        if (!reachable[i]) continue;
         ctx.fillStyle = RULE;
-        ctx.arc(x, y, Math.max(1, cell * 0.09), 0, Math.PI * 2);
+        ctx.beginPath(); ctx.arc(x, y, Math.max(0.8, cell * 0.08), 0, Math.PI * 2); ctx.fill();
       } else {
-        const f = fitness[i];
-        ctx.fillStyle = i === latest && !done ? SIGNAL : `rgba(${INK}, ${0.22 + 0.78 * f})`;
-        ctx.arc(x, y, cell * (0.14 + 0.24 * f), 0, Math.PI * 2);
+        ctx.fillStyle = i === latest && !done ? SIGNAL : `rgba(${INK}, ${0.15 + 0.85 * archive[i]})`;
+        ctx.fillRect(x - sq / 2, y - sq / 2, sq, sq);
       }
-      ctx.fill();
     }
 
     if (best >= 0) {
-      ctx.beginPath();
-      ctx.strokeStyle = SIGNAL;
-      ctx.lineWidth = 2;
-      ctx.arc(cx(best), cy(best), cell * (done ? 0.75 : 0.6), 0, Math.PI * 2);
-      ctx.stroke();
-      if (done) {
-        ctx.beginPath(); ctx.fillStyle = SIGNAL;
-        ctx.arc(cx(best), cy(best), cell * 0.38, 0, Math.PI * 2); ctx.fill();
-      }
+      ctx.strokeStyle = SIGNAL; ctx.lineWidth = 2;
+      const r = cell * 0.95;
+      ctx.strokeRect(cx(best) - r, cy(best) - r, r * 2, r * 2);
+      if (done) { ctx.fillStyle = SIGNAL; ctx.fillRect(cx(best) - sq / 2, cy(best) - sq / 2, sq, sq); }
     }
 
-    evalEl.textContent = order.length;
-    bestEl.textContent = best >= 0 ? toAcc(fitness[best]) : '—';
+    evalEl.textContent = trained;
+    cellEl.textContent = filled.length;
+    bestEl.textContent = best >= 0 ? toReturn(archive[best]) : '—';
   }
 
   function tick() {

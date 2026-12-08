@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shazeb Wani — Software Engineer & AI Researcher</title>
-  <meta name="description" content="Shazeb Wani — software engineer and AI researcher. Incoming Software Engineer at Capital One (TDP), former SDE intern at Fannie Mae, GECCO 2026 paper contributor, Computer Science at Georgia Tech." />
+  <meta name="description" content="Shazeb Wani — software engineer and AI researcher. Incoming Software Engineer at Capital One (TDP), former SDE intern at Fannie Mae, researching LLM-guided evolution of reinforcement-learning algorithms at Georgia Tech." />
   <meta name="theme-color" content="#e8ecf1" />
 
   <meta property="og:title" content="Shazeb Wani — Software Engineer & AI Researcher" />
-  <meta property="og:description" content="Incoming Software Engineer at Capital One. Computer Science at Georgia Tech. Research on LLM-guided neural architecture search." />
+  <meta property="og:description" content="Incoming Software Engineer at Capital One. Computer Science at Georgia Tech. Research on LLM-guided evolution of reinforcement-learning algorithms." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.shazebwani.com/" />
   <meta property="og:image" content="https://www.shazebwani.com/assets/profile3.jpg" />
@@ -82,16 +82,18 @@
 
         <figure class="search-figure" aria-labelledby="searchCaption">
           <div class="search-frame">
-            <canvas id="searchCanvas" role="img" aria-label="Animated grid of candidate neural networks. A guided search evaluates candidates and converges on the best one."></canvas>
+            <canvas id="searchCanvas" role="img" aria-label="Animated MAP-Elites archive. Each cell is a different walking style; cells fill in and darken as evolution finds better controllers."></canvas>
             <div class="search-readout" aria-live="off">
-              <span><b id="evalCount">0</b> evaluated</span>
+              <span><b id="evalCount">0</b> genes trained</span>
+              <span><b id="cellCount">0</b> cells filled</span>
               <span>best <b id="bestScore">—</b></span>
             </div>
           </div>
           <figcaption id="searchCaption">
-            An illustration: each dot is a candidate neural network, and darker means more accurate. My GECCO 2026 work uses an LLM to guess which ones are
-            worth training — reaching a near-optimal network in 132 evaluations instead of 200.
-            <button class="text-btn" id="rerunSearch" type="button">Run the search again</button>
+            An illustration of what I'm researching now. Each cell is a different way for a simulated robot to walk,
+            and darker means a higher-scoring controller. An LLM rewrites the learning algorithm's code, and each
+            trained offspring takes a cell if it beats what's already there.
+            <button class="text-btn" id="rerunSearch" type="button">Run it again</button>
           </figcaption>
         </figure>
       </div>
@@ -151,25 +153,50 @@
       <div class="wrap split">
         <header class="split-head">
           <h2>Research</h2>
-          <p class="split-note">Neural architecture search and LLM safety.</p>
+          <p class="split-note">Evolving learning algorithms with LLMs, and LLM safety.</p>
         </header>
 
         <div class="research">
           <article class="paper">
-            <p class="paper-venue">Contributor, GECCO 2026 paper</p>
-            <h3>LLM-guided surrogates for neural architecture search</h3>
-            <p class="paper-org">Automated Algorithm Design VIP, Georgia Tech, Aug 2025 – present</p>
+            <p class="paper-venue">Current research, Fall 2026</p>
+            <h3>LLM-guided evolution of reinforcement-learning algorithms</h3>
+            <p class="paper-org">Automated Algorithm Design VIP, Georgia Tech, MuJoCo team</p>
             <p>
-              Training every candidate network to see which is best is expensive. We encode each architecture as
-              PyTorch code, embed it with a frozen CodeLlama model, and use that embedding to predict which
-              candidates are worth evaluating — no NAS-specific fine-tuning required.
+              We use LLMs as the mutation and crossover operators in an evolutionary search over
+              <em>code</em>: each “gene” is a version of the XQC reinforcement-learning algorithm (ICLR 2026)
+              that an LLM has rewritten, and it's scored by training a simulated robot in MuJoCo (Walker2d,
+              HalfCheetah). A MAP-Elites archive keeps the best controller for each distinct walking style, so
+              the search rewards diversity as well as raw return.
             </p>
+            <p>The team is exploring several ways to make that search smarter:</p>
+            <ul class="threads">
+              <li><strong>VLM-assisted repair.</strong> A vision-language model watches rollouts and learning curves of failing genes and feeds that evidence back into the mutation prompt.</li>
+              <li><strong>LLM emitters.</strong> Allocating offspring across uniform, sparse and directional emitters that aim at empty or frontier cells of the archive.</li>
+              <li><strong>Sliding boundaries.</strong> MAP-Elites with cell edges that shift to match where solutions actually land, instead of a fixed grid.</li>
+              <li><strong>Agentic islands and seeding.</strong> Separate populations with their own LLM agents, and better starting genes.</li>
+            </ul>
+
+            <h4 class="paper-sub">My part</h4>
+            <ul class="entry-points">
+              <li>Built the shared control baseline the other experiments compare against: identical repeated runs, compared at equal compute, with Welch's t-tests, effect sizes and a power analysis of how many repeats a real claim needs.</li>
+              <li>Showed with Kendall τ that 300k training steps rank genes about as well as 475k, which let the team cut per-gene training from 500k to 300k steps. Also showed bigger networks train slower without scoring better, which backed a cap on network size.</li>
+              <li>Sped up the cluster pipeline: packing two genes per GPU job (1.27× throughput), a shared LLM server, resumable runs, and a fix for a bug where failed crossovers overwrote their parent's result.</li>
+            </ul>
             <dl class="figures">
-              <div><dt>Fewer evaluations</dt><dd>34%</dd></div>
-              <div><dt>Evaluations to near-optimal</dt><dd>200 → 132</dd></div>
-              <div><dt>Architectures searched</dt><dd>15,625</dd></div>
+              <div><dt>Training steps per gene, ranking preserved</dt><dd>500k → 300k</dd></div>
+              <div><dt>GPU-job throughput</dt><dd>1.27×</dd></div>
+              <div><dt>Behavior cells in the archive</dt><dd>1,024</dd></div>
             </dl>
-            <p class="paper-foot">BANANAS search on NAS-Bench-201 (CIFAR-100), 100-trial cross-validation on H100 clusters.</p>
+          </article>
+
+          <article class="paper paper-small">
+            <p class="paper-venue">Earlier, 2025–26</p>
+            <h3>LLM surrogates for neural architecture search</h3>
+            <p>
+              On the VIP's surrogate team, I worked on code-embedding surrogate models that predict which neural
+              architectures are worth training, using a frozen CodeLlama model on NAS-Bench-201. The team's work
+              fed into a paper at GECCO 2026.
+            </p>
           </article>
 
           <article class="paper paper-small">

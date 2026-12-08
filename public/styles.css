@@ -182,7 +182,7 @@ h3 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; }
 
 .search-readout {
   position: absolute; left: 14px; right: 14px; bottom: 12px;
-  display: flex; justify-content: space-between;
+  display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
   font-family: var(--font-mono); font-size: 13px; color: var(--ink-faint);
   pointer-events: none;
 }
@@ -254,6 +254,11 @@ h3 { font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.01em; }
 .figures dt { font-size: 14px; color: var(--ink-faint); order: 2; }
 .figures div { display: flex; flex-direction: column-reverse; gap: 4px; }
 .paper-foot { font-size: 14px; color: var(--ink-faint); }
+.paper > p + p { margin-top: 14px; }
+.paper em { font-style: italic; color: var(--ink); }
+.threads { display: grid; gap: 10px; margin: 14px 0 8px; max-width: 66ch; }
+.threads li { padding-left: 16px; border-left: 2px solid var(--signal-soft); }
+.paper-sub { font-size: 1.05rem; margin: 28px 0 12px; letter-spacing: 0; }
 
 .paper-small { background: transparent; }
 .paper-small h3 { font-size: 1.4rem; margin-bottom: 12px; }
